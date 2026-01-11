@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>TIPS PRO CLUB</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f2fff6;
+    color: #1e3d2f;
+}
+
+.container {
+    max-width: 650px;
+    margin: auto;
+    padding: 30px;
+    text-align: center;
+}
+
+h1 {
+    color: #1fa463;
+    font-size: 44px;
+    margin-bottom: 10px;
+}
+
+h2 {
+    color: #1fa463;
+    margin-top: 30px;
+}
+
+button {
+    background: #1fa463;
+    color: white;
+    border: none;
+    padding: 15px 28px;
+    font-size: 18px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 20px;
+}
+
+button:hover {
+    background: #168c54;
+}
+
+select, input {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+}
+
+.hidden {
+    display: none;
+}
+
+.box {
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 8px;
+    margin-top: 25px;
+    text-align: left;
+    box-shadow: 0px 0px 12px rgba(0,0,0,0.1);
+}
+
+.whatsapp {
+    display: block;
+    background: #25D366;
+    color: white;
+    text-decoration: none;
+    padding: 16px;
+    border-radius: 6px;
+    margin-top: 25px;
+    font-size: 18px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- LANDING PAGE -->
+<div class="container" id="inicio">
+    <h1>TIPS PRO CLUB</h1>
+    <p>Diagnóstico inteligente de perfil e gestão para crescimento sustentável nas apostas.</p>
+    <button onclick="abrirAnalise()">COMECE AGORA</button>
+</div>
+
+<!-- ANALISADOR -->
+<div class="container hidden" id="analise">
+    <h2>ANALISADOR DE PERFIL DO APOSTADOR</h2>
+
+    <label>Valor da sua banca (R$)</label>
+    <input type="number" id="banca" placeholder="Ex: 1000">
+
+    <label>Nível de experiência nas apostas</label>
+    <select id="experiencia">
+        <option value="iniciante">Iniciante (até 6 meses)</option>
+        <option value="amador">Amador (6 meses a 2 anos)</option>
+        <option value="intermediario">Intermediário (2 a 4 anos)</option>
+        <option value="avancado">Avançado / Profissional</option>
+    </select>
+
+    <label>Como você se define hoje?</label>
+    <select id="perfil">
+        <option value="diversao">Aposto só por diversão</option>
+        <option value="renda">Busco renda extra</option>
+        <option value="crescimento">Quero crescer banca</option>
+        <option value="profissional">Quero me profissionalizar</option>
+    </select>
+
+    <label>Após uma sequência de perdas, você costuma:</label>
+    <select id="comportamento">
+        <option value="para">Parar e analisar</option>
+        <option value="continua">Continuar normalmente</option>
+        <option value="recuperar">Aumentar stake para recuperar</option>
+    </select>
+
+    <button onclick="gerarResultado()">GERAR PERFIL</button>
+
+    <div class="box hidden" id="resultado"></div>
+
+    <a class="whatsapp" href="https://wa.me/5574999335776" target="_blank">
+        ENTRE EM CONTATO E GARANTA SEU CRESCIMENTO
+    </a>
+</div>
+
+<script>
+function abrirAnalise() {
+    document.getElementById("inicio").classList.add("hidden");
+    document.getElementById("analise").classList.remove("hidden");
+}
+
+function gerarResultado() {
+
+    let banca = parseFloat(document.getElementById("banca").value);
+    let experiencia = document.getElementById("experiencia").value;
+    let perfil = document.getElementById("perfil").value;
+    let comportamento = document.getElementById("comportamento").value;
+
+    if (isNaN(banca) || banca <= 0) {
+        alert("Informe um valor de banca válido.");
+        return;
+    }
+
+    let stake = banca * 0.03;
+    let stop = banca * 0.04;
+    let meta = banca * 0.035;
+
+    let perfilFinal = "";
+    let sugestao = "";
+
+    // PERFIL BASE POR EXPERIÊNCIA
+    if (experiencia === "iniciante") perfilFinal = "Iniciante Controlado";
+    if (experiencia === "amador") perfilFinal = "Amador Estruturado";
+    if (experiencia === "intermediario") perfilFinal = "Intermediário Disciplinado";
+    if (experiencia === "avancado") perfilFinal = "Avançado / Profissional";
+
+    // AJUSTE PELO COMPORTAMENTO
+    if (comportamento === "recuperar") {
+        sugestao += "⚠️ Seu maior risco hoje é o emocional. Priorize controle e nunca aumente stake após perdas. ";
+    }
+    if (comportamento === "para") {
+        sugestao += "✅ Excelente comportamento pós-perda. Isso aumenta muito sua longevidade no mercado. ";
+    }
+    if (comportamento === "continua") {
+        sugestao += "⚖️ Atenção para não ultrapassar limites diários. Disciplina é essencial. ";
+    }
+
+    // AJUSTE PELO OBJETIVO
+    if (perfil === "diversao") {
+        sugestao += "Mantenha apostas como lazer e foque em aprendizado contínuo.";
+    }
+    if (perfil === "renda") {
+        sugestao += "Busque constância, metas realistas e poucas entradas por dia.";
+    }
+    if (perfil === "crescimento") {
+        sugestao += "Respeite rigorosamente a gestão para crescimento sustentável.";
+    }
+    if (perfil === "profissional") {
+        sugestao += "Você precisa de rotina, métricas e acompanhamento estratégico.";
+    }
+
+    document.getElementById("resultado").innerHTML = `
+        <h3>Perfil Identificado: ${perfilFinal}</h3>
+        <p><strong>Banca atual:</strong> R$ ${banca.toFixed(2)}</p>
+        <p><strong>Stake fixa (3%):</strong> R$ ${stake.toFixed(2)}</p>
+        <p><strong>Stop diário:</strong> -R$ ${stop.toFixed(2)}</p>
+        <p><strong>Meta diária:</strong> +R$ ${meta.toFixed(2)}</p>
+        <p><strong>Diagnóstico estratégico:</strong> ${sugestao}</p>
+    `;
+
+    document.getElementById("resultado").classList.remove("hidden");
+}
+</script>
+
+</body>
+</html>
